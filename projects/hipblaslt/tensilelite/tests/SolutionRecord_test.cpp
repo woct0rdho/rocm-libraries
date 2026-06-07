@@ -286,6 +286,7 @@ namespace
         add("problemType.outputPeerD", jsonBool(problem.outputPeerD));
         add("problemType.swizzleTensorA", jsonBool(problem.swizzleTensorA));
         add("problemType.swizzleTensorB", jsonBool(problem.swizzleTensorB));
+        add("problemType.tensorALayoutA", jsonNumber(problem.tensorALayoutA));
         add("problemType.metadataLayout", jsonNumber(problem.metadataLayout));
         add("problemType.mxBlockA", jsonNumber(problem.mxBlockA));
         add("problemType.mxBlockB", jsonNumber(problem.mxBlockB));

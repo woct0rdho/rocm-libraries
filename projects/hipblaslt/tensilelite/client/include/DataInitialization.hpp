@@ -1302,6 +1302,20 @@ namespace TensileLite
                         }
                     }
                 }
+                if(m_currentSolution != nullptr
+                   && m_currentSolution->problemType.tensorALayoutA == 1
+                   && m_currentGemmProblem != nullptr
+                   && !m_gpuPtrs.empty())
+                {
+                    ScopedDevice device(m_deviceId);
+                    copyTensorALayoutAToGPUBuffer(*m_currentGemmProblem);
+                    copyInputs(m_gpuPtrs,
+                               m_gpuBatchPtrs,
+                               m_maxElements,
+                               m_groupedOffsets,
+                               *m_currentGemmProblem,
+                               hipMemcpyDeviceToDevice);
+                }
             }
             virtual void postSolution() override
             {
@@ -1450,6 +1464,8 @@ namespace TensileLite
             void copyValidToGPUBuffer(ContractionProblemGemm const& problem);
 
             void copySwizzledToGPUBuffer(ContractionProblemGemm const& problem);
+
+            void copyTensorALayoutAToGPUBuffer(ContractionProblemGemm const& problem);
 
             // Uploads the first `elements` elements of p.cpuInput.valid to p.gpuInput.valid
             // unless gpuInput.valid already holds them for the current input epoch (then, with
