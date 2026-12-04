@@ -66,7 +66,7 @@ target_link_libraries(hipblaslt-rocroller-selection PRIVATE
     roc::origami-headers
     hip::host
     roc::hipblas-common)
-target_link_libraries(hipblaslt PRIVATE hipblaslt-rocroller-selection roc::origami)
+target_link_libraries(hipblaslt PRIVATE $<LINK_LIBRARY:WHOLE_ARCHIVE,hipblaslt-rocroller-selection> roc::origami)
 
 add_subdirectory(fp_emulation)
 # The tuning file's row format and store. A library of its own so the
